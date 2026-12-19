@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Launcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Minecraft Launcher</h1>
+
+        <div class="field">
+            <label for="version">Версия Minecraft</label>
+            <input id="version" type="text" value="1.21.1" placeholder="например 1.21.1">
+        </div>
+
+        <div class="field">
+            <label for="loader">Загрузчик</label>
+            <select id="loader">
+                <option value="vanilla">Vanilla</option>
+                <option value="fabric">Fabric</option>
+                <option value="forge">Forge</option>
+                <option value="quilt">Quilt</option>
+                <option value="neoforge">NeoForge</option>
+            </select>
+        </div>
+
+        <div class="field" id="loader-version-field">
+            <label for="loader-version">Версия загрузчика</label>
+            <input id="loader-version" type="text" value="0.20.1" placeholder="например 0.20.1">
+        </div>
+
+        <div class="field">
+            <label for="username">Никнейм</label>
+            <input id="username" type="text" value="Player123">
+        </div>
+
+        <button id="launch-btn">Запустить</button>
+
+        <pre id="status" class="status">Готов к запуску</pre>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

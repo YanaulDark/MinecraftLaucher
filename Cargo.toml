@@ -1,0 +1,11 @@
+[package]
+name = "MinecraftLauncher"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+lighty-launcher = { version = "26.11.2", features = ["vanilla", "fabric", "events"]}
+tokio = {version = "1.54.2", features = ["full"] }
+lighty-event = "26.11.2"
+gui = "0.6.6"
