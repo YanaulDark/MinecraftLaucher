@@ -25,3 +25,4 @@ lighty-launcher = { version = "26.11.2", features = ["vanilla", "fabric", "forge
 lighty-event = "26.11.2"
 tokio = { version = "1", features = ["full"] }
 anyhow = "1.0"
+reqwest = { version = "0.13.5", features = ["json"] }

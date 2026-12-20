@@ -1,0 +1,12 @@
+{
+  "name": "minecraft-launcher-ui",
+  "private": true,
+  "scripts": {
+    "dev": "vite --port 1420",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "typescript": "^5.0.0"
+  }
+}
