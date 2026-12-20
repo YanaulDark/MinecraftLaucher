@@ -22,7 +22,7 @@ log = "0.4"
 tauri = { version = "2.13.1", features = [] }
 tauri-plugin-log = "2"
 lighty-launcher = { version = "26.11.2", features = ["vanilla", "fabric", "forge", "quilt", "neoforge", "events", "curseforge"] }
-lighty-modloader = "0.6"
+lighty-modsloader = "26.11.2"
 lighty-event = "26.11.2"
 tokio = { version = "1", features = ["full"] }
 anyhow = "1.0"
