@@ -18,14 +18,13 @@ interface InstanceInfo {
 const launchBtn = document.getElementById('launch-btn') as HTMLButtonElement;
 const statusEl = document.getElementById('status') as HTMLPreElement;
 const instanceSelect = document.getElementById('instance-select') as HTMLSelectElement;
-const newInstanceField = document.getElementById('new-instance-field') as HTMLDivElement;
+const newInstanceFields = document.getElementById('new-instance-fields') as HTMLDivElement;
 const newInstanceName = document.getElementById('new-instance-name') as HTMLInputElement;
-const mcVersionField = document.getElementById('mc-version-field') as HTMLDivElement;
 const mcVersionSelect = document.getElementById('mc-version') as HTMLSelectElement;
-const loaderField = document.getElementById('loader-field') as HTMLDivElement;
 const loaderSelect = document.getElementById('loader') as HTMLSelectElement;
 const loaderVersionField = document.getElementById('loader-version-field') as HTMLDivElement;
 const loaderVersionSelect = document.getElementById('loader-version') as HTMLSelectElement;
+const modsInput = document.getElementById('mods-input') as HTMLInputElement;
 const usernameInput = document.getElementById('username') as HTMLInputElement;
 
 function setStatus(text: string): void {
@@ -90,17 +89,14 @@ async function loadLoaderVersions(loader: string): Promise<void> {
 
 function updateVisibility(): void {
     const existing = instanceSelect.value !== '';
-    newInstanceField.style.display = existing ? 'none' : 'block';
-    mcVersionField.style.display = existing ? 'none' : 'block';
-    loaderField.style.display = existing ? 'none' : 'block';
-    if (existing) {
-        loaderVersionField.style.display = 'none';
-    } else {
+    newInstanceFields.style.display = existing ? 'none' : 'block';
+    if (!existing) {
         loadLoaderVersions(loaderSelect.value);
     }
 }
 
 instanceSelect.addEventListener('change', updateVisibility);
+
 loaderSelect.addEventListener('change', () => {
     if (instanceSelect.value === '') {
         loadLoaderVersions(loaderSelect.value);
@@ -156,6 +152,11 @@ launchBtn.addEventListener('click', async () => {
         }
     }
 
+    const modsRaw = modsInput.value.trim();
+    const curseforgeMods: number[] = modsRaw
+        ? modsRaw.split(',').map(s => Number(s.trim())).filter(n => !isNaN(n) && n > 0)
+        : [];
+
     launchBtn.disabled = true;
     setStatus(`Запуск ${instanceName}...`);
 
@@ -166,6 +167,7 @@ launchBtn.addEventListener('click', async () => {
             loaderVersion,
             mcVersion,
             username,
+            curseforgeMods: curseforgeMods.length > 0 ? curseforgeMods : null,
         });
         setStatus(result);
         await refreshInstances();

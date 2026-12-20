@@ -10,43 +10,61 @@
     <main class="container">
         <h1>Minecraft Launcher</h1>
 
-        <div class="field">
-            <label for="instance-select">Существующий экземпляр</label>
-            <select id="instance-select">
-                <option value="">-- Создать новый --</option>
-            </select>
-        </div>
+        <section class="section">
+            <h2>Экземпляр</h2>
 
-        <div class="field" id="new-instance-field">
-            <label for="new-instance-name">Имя нового экземпляра</label>
-            <input id="new-instance-name" type="text" placeholder="например my-fabric">
-        </div>
+            <div class="field">
+                <label for="instance-select">Существующий экземпляр</label>
+                <select id="instance-select">
+                    <option value="">-- Создать новый --</option>
+                </select>
+            </div>
 
-        <div class="field" id="mc-version-field">
-            <label for="mc-version">Версия Minecraft</label>
-            <select id="mc-version"></select>
-        </div>
+            <div id="new-instance-fields">
+                <div class="field">
+                    <label for="new-instance-name">Имя нового экземпляра</label>
+                    <input id="new-instance-name" type="text" placeholder="например my-fabric">
+                </div>
 
-        <div class="field" id="loader-field">
-            <label for="loader">Загрузчик</label>
-            <select id="loader">
-                <option value="vanilla">Vanilla</option>
-                <option value="fabric">Fabric</option>
-                <option value="quilt">Quilt</option>
-                <option value="forge">Forge</option>
-                <option value="neoforge">NeoForge</option>
-            </select>
-        </div>
+                <div class="field">
+                    <label for="mc-version">Версия Minecraft</label>
+                    <select id="mc-version"></select>
+                </div>
 
-        <div class="field" id="loader-version-field">
-            <label for="loader-version">Версия загрузчика</label>
-            <select id="loader-version"></select>
-        </div>
+                <div class="field">
+                    <label for="loader">Загрузчик</label>
+                    <select id="loader">
+                        <option value="vanilla">Vanilla</option>
+                        <option value="fabric">Fabric</option>
+                        <option value="quilt">Quilt</option>
+                        <option value="forge">Forge</option>
+                        <option value="neoforge">NeoForge</option>
+                    </select>
+                </div>
 
-        <div class="field">
-            <label for="username">Никнейм</label>
-            <input id="username" type="text" placeholder="Введите никнейм">
-        </div>
+                <div class="field" id="loader-version-field">
+                    <label for="loader-version">Версия загрузчика</label>
+                    <select id="loader-version"></select>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Моды CurseForge</h2>
+            <p class="hint">Укажите ID модов через запятую (например: 238222, 306612)</p>
+            <div class="field">
+                <label for="mods-input">ID модов</label>
+                <input id="mods-input" type="text" placeholder="238222, 306612">
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Пользователь</h2>
+            <div class="field">
+                <label for="username">Никнейм</label>
+                <input id="username" type="text" placeholder="Введите никнейм">
+            </div>
+        </section>
 
         <button id="launch-btn">Запустить</button>
 
